@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 35% 96%;
+    --foreground: 216 35% 15%;
+    --card: 42 40% 98%;
+    --card-foreground: 216 35% 15%;
+    --popover: 42 40% 98%;
+    --popover-foreground: 216 35% 15%;
+    --primary: 215 37% 22%;
+    --primary-foreground: 42 40% 98%;
+    --secondary: 40 25% 91%;
+    --secondary-foreground: 216 35% 15%;
+    --muted: 40 18% 88%;
+    --muted-foreground: 215 13% 45%;
+    --accent: 39 38% 62%;
+    --accent-foreground: 216 35% 15%;
+    --destructive: 4 62% 48%;
+    --destructive-foreground: 42 40% 98%;
+    --border: 38 20% 82%;
+    --input: 38 20% 82%;
+    --ring: 39 38% 62%;
+    --radius: 0.7rem;
+  }
+  .dark { --background: 216 35% 15%; --foreground: 42 40% 98%; --card: 216 30% 19%; --card-foreground: 42 40% 98%; --popover: 216 30% 19%; --popover-foreground: 42 40% 98%; --primary: 42 40% 96%; --primary-foreground: 216 35% 15%; --secondary: 216 25% 24%; --secondary-foreground: 42 40% 98%; --muted: 216 20% 28%; --muted-foreground: 215 15% 70%; --accent: 39 38% 62%; --accent-foreground: 216 35% 15%; --border: 216 20% 30%; --input: 216 20% 30%; --ring: 39 38% 62%; }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; font-feature-settings: "kern" 1, "liga" 1; }
+  ::selection { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+}
+
+@layer components {
+  .eyebrow { @apply font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground; }
+  .font-serif { font-family: Georgia, "Times New Roman", serif; }
+  .font-mono { font-family: "SFMono-Regular", Consolas, monospace; }
+}

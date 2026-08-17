@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    /* HotelMaint AI — travertine, graphite and deep verdigris. */
+    --background: 43 24% 94%;
+    --foreground: 180 11% 15%;
+    --card: 42 33% 98%;
+    --card-foreground: 180 11% 15%;
+    --popover: 42 33% 98%;
+    --popover-foreground: 180 11% 15%;
+    --primary: 178 67% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 22% 89%;
+    --secondary-foreground: 180 11% 15%;
+    --muted: 38 18% 91%;
+    --muted-foreground: 180 7% 37%;
+    /* Neutral verdigris wash for hover and focus surfaces — never the warning ochre. */
+    --accent: 174 28% 89%;
+    --accent-foreground: 180 11% 15%;
+    --destructive: 7 61% 39%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 36 16% 80%;
+    --input: 36 16% 80%;
+    --ring: 178 67% 25%;
+    --chart-1: 178 67% 25%;
+    --chart-2: 145 41% 30%;
+    --chart-3: 35 61% 38%;
+    --chart-4: 7 61% 39%;
+    --chart-5: 180 11% 32%;
+    /* Semantic states: never rely on colour alone; labels and icons remain visible. */
+    --healthy: 145 41% 30%;
+    --watch: 35 61% 38%;
+    --critical: 7 61% 39%;
+    --ticket-open: 178 67% 25%;
+    --ticket-assigned: 198 38% 31%;
+    --ticket-progress: 35 61% 38%;
+    --ticket-resolved: 145 41% 30%;
+    --ticket-closed: 180 8% 34%;
+    --radius: 0.5rem;
+    --sidebar-background: 180 11% 15%;
+    --sidebar-foreground: 42 33% 93%;
+    --sidebar-primary: 178 67% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 9% 21%;
+    --sidebar-accent-foreground: 42 33% 98%;
+    --sidebar-border: 180 8% 25%;
+    --sidebar-ring: 178 67% 45%;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer components {
+  /* Compact, high-contrast state tokens shared by desktop and field views. */
+  .state-healthy { @apply border; border-color: hsl(var(--healthy) / .35); background: hsl(var(--healthy) / .10); color: hsl(var(--healthy)); }
+  .state-watch { @apply border; border-color: hsl(var(--watch) / .38); background: hsl(var(--watch) / .12); color: hsl(var(--watch)); }
+  .state-critical { @apply border; border-color: hsl(var(--critical) / .38); background: hsl(var(--critical) / .10); color: hsl(var(--critical)); }
+  .state-neutral { @apply border; border-color: hsl(var(--ticket-closed) / .30); background: hsl(var(--ticket-closed) / .09); color: hsl(var(--ticket-closed)); }
+  .ticket-open { @apply border; border-color: hsl(var(--ticket-open) / .38); background: hsl(var(--ticket-open) / .10); color: hsl(var(--ticket-open)); }
+  .ticket-assigned { @apply border; border-color: hsl(var(--ticket-assigned) / .38); background: hsl(var(--ticket-assigned) / .10); color: hsl(var(--ticket-assigned)); }
+  .ticket-progress { @apply border; border-color: hsl(var(--ticket-progress) / .38); background: hsl(var(--ticket-progress) / .12); color: hsl(var(--ticket-progress)); }
+  .ticket-resolved { @apply border; border-color: hsl(var(--ticket-resolved) / .38); background: hsl(var(--ticket-resolved) / .10); color: hsl(var(--ticket-resolved)); }
+  .ticket-closed { @apply border; border-color: hsl(var(--ticket-closed) / .30); background: hsl(var(--ticket-closed) / .09); color: hsl(var(--ticket-closed)); }
+  .priority-low { background: hsl(var(--ticket-closed) / .09); color: hsl(var(--ticket-closed)); }
+  .priority-medium { background: hsl(var(--watch) / .14); color: hsl(var(--watch)); }
+  .priority-high { background: hsl(23 65% 38% / .12); color: hsl(23 65% 32%); }
+  .priority-critical { background: hsl(var(--critical) / .12); color: hsl(var(--critical)); }
+  .state-dot-healthy { background: hsl(var(--healthy)); }
+  .state-dot-watch { background: hsl(var(--watch)); }
+  .state-dot-critical { background: hsl(var(--critical)); }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
